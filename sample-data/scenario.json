@@ -1,0 +1,22 @@
+{
+  "today": "2030-01-14",
+  "routes": {"practice": "practice-calendar", "routines": "main-calendar", "workspace": "main-calendar"},
+  "baseline": {
+    "key": "study-baseline", "title": "Review reference cards", "domain": "practice",
+    "weekdays": [0, 2], "start": "14:00", "end": "14:20", "timezone": "UTC",
+    "steps": ["Open the selected reference cards.", "Write one confirmed observation."]
+  },
+  "items": [
+    {"key": "study-a", "kind": "action", "domain": "practice", "status": "planned", "date": "2030-01-14", "title": "Review reference cards", "start": "14:00", "end": "14:20", "timezone": "UTC", "steps": ["Open the selected reference cards.", "Write one confirmed observation."]},
+    {"key": "routine-a", "kind": "action", "domain": "routines", "status": "planned", "date": "2030-01-15", "title": "Review the routine checklist", "steps": ["Read the active plan.", null]},
+    {"key": "cancel-a", "kind": "action", "domain": "workspace", "status": "cancelled", "date": "2030-01-15", "title": "Organize reference shelf"},
+    {"key": "done-a", "kind": "action", "domain": "practice", "status": "completed", "date": "2030-01-13", "title": "Finished practice"},
+    {"key": "library-a", "kind": "library", "domain": "routines", "status": "planned", "date": "2030-01-15", "title": "Reference card"},
+    {"key": "missing-a", "kind": "action", "domain": "workspace", "status": "planned", "title": "Date not confirmed"}
+  ],
+  "events": [
+    {"source_key": "study-a", "title": "Old reference title", "calendar": "main-calendar", "date": "2030-01-14", "start": "14:00", "end": "14:20", "status": "scheduled"},
+    {"source_key": "cancel-a", "title": "Organize reference shelf", "calendar": "main-calendar", "date": "2030-01-15", "start": null, "end": null, "status": "scheduled"},
+    {"title": "Unrelated appointment", "calendar": "main-calendar", "date": "2030-01-16", "start": "10:00", "end": "10:30"}
+  ]
+}

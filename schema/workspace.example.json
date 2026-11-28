@@ -1,0 +1,1827 @@
+{
+  "schema_version": 1,
+  "purpose": "Generalized logical rebuild catalog. Contains property definitions only; no records, physical identifiers, private view filters or personal option values. This is not a provisioning script.",
+  "bindings": "UNKNOWN: resolve privately during setup",
+  "selection_options": "Every select or multi-select requires new-owner configuration. Original private option values are excluded.",
+  "databases": [
+    {
+      "key": "training.gym-equipment",
+      "name": "Gym Equipment",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Brand / Model",
+          "type": "text"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Equipment",
+          "type": "title"
+        },
+        {
+          "name": "Load System",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Location",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Max Load lb",
+          "type": "number"
+        },
+        {
+          "name": "Nickname",
+          "type": "text"
+        },
+        {
+          "name": "Notes / Setup",
+          "type": "text"
+        },
+        {
+          "name": "Related Exercises",
+          "type": "relation",
+          "target": "training.exercise-library"
+        },
+        {
+          "name": "Starting Resistance lb",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "training.exercise-library",
+      "name": "Exercise Library",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Body Area",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Equipment",
+          "type": "relation",
+          "target": "training.gym-equipment"
+        },
+        {
+          "name": "Equipment / Machine",
+          "type": "text"
+        },
+        {
+          "name": "Exercise",
+          "type": "title"
+        },
+        {
+          "name": "Form / Setup Notes",
+          "type": "text"
+        },
+        {
+          "name": "Load Tracking",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Movement Pattern",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Performance History",
+          "type": "relation",
+          "target": "training.exercise-log"
+        },
+        {
+          "name": "Primary Day",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "training.exercise-log",
+      "name": "Exercise Log",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "Avg Reps / Set",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Completed",
+          "type": "checkbox"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Entry",
+          "type": "title"
+        },
+        {
+          "name": "Exercise",
+          "type": "relation",
+          "target": "training.exercise-library"
+        },
+        {
+          "name": "Load Note",
+          "type": "text"
+        },
+        {
+          "name": "Load lb",
+          "type": "number"
+        },
+        {
+          "name": "Machine Level",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Pain / Form Issue",
+          "type": "checkbox"
+        },
+        {
+          "name": "RIR",
+          "type": "number"
+        },
+        {
+          "name": "Set Count",
+          "type": "number"
+        },
+        {
+          "name": "Total Reps",
+          "type": "number"
+        },
+        {
+          "name": "Volume lb",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Workout Session",
+          "type": "relation",
+          "target": "training.workout-log"
+        }
+      ]
+    },
+    {
+      "key": "training.workout-log",
+      "name": "Workout Log",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Day",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Training Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Workout",
+          "type": "title"
+        }
+      ]
+    },
+    {
+      "key": "training.workout-sessions-legacy-archive",
+      "name": "Workout Sessions - Legacy Archive",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Session",
+          "type": "title"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "training.body-composition-measurements",
+      "name": "Body Composition Measurements",
+      "domain": "Training",
+      "fields": [
+        {
+          "name": "BMI",
+          "type": "number"
+        },
+        {
+          "name": "BMR kcal",
+          "type": "number"
+        },
+        {
+          "name": "Body Fat %",
+          "type": "number"
+        },
+        {
+          "name": "Body Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Body Fat lb",
+          "type": "number"
+        },
+        {
+          "name": "Cycle Context",
+          "type": "text"
+        },
+        {
+          "name": "Cycle Day",
+          "type": "number"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Device",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "ECW kg",
+          "type": "number"
+        },
+        {
+          "name": "ECW lb",
+          "type": "number"
+        },
+        {
+          "name": "ECW/TBW",
+          "type": "number"
+        },
+        {
+          "name": "Hydration Context",
+          "type": "text"
+        },
+        {
+          "name": "ICW kg",
+          "type": "number"
+        },
+        {
+          "name": "ICW lb",
+          "type": "number"
+        },
+        {
+          "name": "InBody Score",
+          "type": "number"
+        },
+        {
+          "name": "Left Arm Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Left Arm Lean kg",
+          "type": "number"
+        },
+        {
+          "name": "Left Leg Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Left Leg Lean kg",
+          "type": "number"
+        },
+        {
+          "name": "Measurement",
+          "type": "title"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Right Arm Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Right Arm Lean kg",
+          "type": "number"
+        },
+        {
+          "name": "Right Leg Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Right Leg Lean kg",
+          "type": "number"
+        },
+        {
+          "name": "SMI kg/m\u00b2",
+          "type": "number"
+        },
+        {
+          "name": "SMM kg",
+          "type": "number"
+        },
+        {
+          "name": "SMM lb",
+          "type": "number"
+        },
+        {
+          "name": "Scan Location",
+          "type": "text"
+        },
+        {
+          "name": "Series",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "TBW kg",
+          "type": "number"
+        },
+        {
+          "name": "TBW lb",
+          "type": "number"
+        },
+        {
+          "name": "Time",
+          "type": "text"
+        },
+        {
+          "name": "Trunk Fat kg",
+          "type": "number"
+        },
+        {
+          "name": "Trunk Lean kg",
+          "type": "number"
+        },
+        {
+          "name": "Visceral Fat Level",
+          "type": "number"
+        },
+        {
+          "name": "Weight kg",
+          "type": "number"
+        },
+        {
+          "name": "Weight lb",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "health.apple-health",
+      "name": "Apple Health",
+      "domain": "Health",
+      "fields": [
+        {
+          "name": "Active Calories (kcal)",
+          "type": "number"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Distance (km)",
+          "type": "number"
+        },
+        {
+          "name": "Exercise (min)",
+          "type": "number"
+        },
+        {
+          "name": "HRV (ms)",
+          "type": "number"
+        },
+        {
+          "name": "Last Synced",
+          "type": "date"
+        },
+        {
+          "name": "Metrics With Data",
+          "type": "number"
+        },
+        {
+          "name": "Name",
+          "type": "title"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Raw Samples",
+          "type": "number"
+        },
+        {
+          "name": "Record Key",
+          "type": "text"
+        },
+        {
+          "name": "Resting HR (bpm)",
+          "type": "number"
+        },
+        {
+          "name": "Sleep (hours)",
+          "type": "number"
+        },
+        {
+          "name": "Sources",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Stand (min)",
+          "type": "number"
+        },
+        {
+          "name": "Steps",
+          "type": "number"
+        },
+        {
+          "name": "Sync Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Water (mL)",
+          "type": "number"
+        },
+        {
+          "name": "Water (oz)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "key": "hair-care.hair-products",
+      "name": "Hair Products",
+      "domain": "Hair care",
+      "fields": [
+        {
+          "name": "Audit Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Batch / Lot",
+          "type": "text"
+        },
+        {
+          "name": "Brand",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Category",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Composition / Key Ingredients",
+          "type": "text"
+        },
+        {
+          "name": "Expiration",
+          "type": "date"
+        },
+        {
+          "name": "Expiration Label",
+          "type": "text"
+        },
+        {
+          "name": "Hair Response",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Manufacture Label",
+          "type": "text"
+        },
+        {
+          "name": "Needs Recount",
+          "type": "checkbox"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Opened Approx",
+          "type": "text"
+        },
+        {
+          "name": "Opened Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "PAO",
+          "type": "text"
+        },
+        {
+          "name": "Primary Use",
+          "type": "text"
+        },
+        {
+          "name": "Product",
+          "type": "title"
+        },
+        {
+          "name": "Quantity",
+          "type": "number"
+        },
+        {
+          "name": "Size / Unit",
+          "type": "text"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Usage Log",
+          "type": "relation",
+          "target": "hair-care.hair-care-log"
+        },
+        {
+          "name": "Use Priority",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "hair-care.hair-routines-plans",
+      "name": "Hair Routines & Plans",
+      "domain": "Hair care",
+      "fields": [
+        {
+          "name": "Goal",
+          "type": "text"
+        },
+        {
+          "name": "Next Review",
+          "type": "date"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Plan / Routine",
+          "type": "title"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "When to Use",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "key": "hair-care.hair-care-log",
+      "name": "Hair Care Log",
+      "domain": "Hair care",
+      "fields": [
+        {
+          "name": "Completed",
+          "type": "checkbox"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Entry",
+          "type": "title"
+        },
+        {
+          "name": "Event Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Products Used",
+          "type": "relation",
+          "target": "hair-care.hair-products"
+        },
+        {
+          "name": "Result",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Softness",
+          "type": "number"
+        },
+        {
+          "name": "This Week",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Volume",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "facial-skincare.skincare-products-list",
+      "name": "Skincare Products List",
+      "domain": "Facial skincare",
+      "fields": [
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Key Actives",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Owned",
+          "type": "checkbox"
+        },
+        {
+          "name": "Photo",
+          "type": "files"
+        },
+        {
+          "name": "Product",
+          "type": "title"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Strong Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Use History",
+          "type": "relation",
+          "target": "facial-skincare.skincare-log"
+        },
+        {
+          "name": "Use Time",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "facial-skincare.skincare-routines",
+      "name": "Skincare Routines",
+      "domain": "Facial skincare",
+      "fields": [
+        {
+          "name": "Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Code",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Do Not Combine With",
+          "type": "text"
+        },
+        {
+          "name": "Frequency / When",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Purpose",
+          "type": "text"
+        },
+        {
+          "name": "Routine",
+          "type": "title"
+        },
+        {
+          "name": "Steps",
+          "type": "text"
+        },
+        {
+          "name": "Strong Active",
+          "type": "checkbox"
+        },
+        {
+          "name": "Time",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "facial-skincare.skincare-log",
+      "name": "Skincare Log",
+      "domain": "Facial skincare",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Dryness",
+          "type": "number"
+        },
+        {
+          "name": "Glow",
+          "type": "number"
+        },
+        {
+          "name": "Irritation",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Pores / Congestion",
+          "type": "number"
+        },
+        {
+          "name": "Products",
+          "type": "relation",
+          "target": "facial-skincare.skincare-products-list"
+        },
+        {
+          "name": "Routine",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Session",
+          "type": "title"
+        },
+        {
+          "name": "Skin Condition",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Time",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Under-eye",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "facial-skincare.skin-progress",
+      "name": "Skin Progress",
+      "domain": "Facial skincare",
+      "fields": [
+        {
+          "name": "Brightness",
+          "type": "number"
+        },
+        {
+          "name": "Check-in",
+          "type": "title"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Milestone",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Overall",
+          "type": "number"
+        },
+        {
+          "name": "Photo Setup",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Photos",
+          "type": "files"
+        },
+        {
+          "name": "Pores / Congestion",
+          "type": "number"
+        },
+        {
+          "name": "Texture",
+          "type": "number"
+        },
+        {
+          "name": "Under-eye",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "facial-skincare.aesthetic-procedures",
+      "name": "Aesthetic Procedures",
+      "domain": "Facial skincare",
+      "fields": [
+        {
+          "name": "Amount / Units",
+          "type": "text"
+        },
+        {
+          "name": "Area",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Confirmed Date",
+          "type": "checkbox"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Documents",
+          "type": "files"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Procedure",
+          "type": "title"
+        },
+        {
+          "name": "Provider / Location",
+          "type": "text"
+        },
+        {
+          "name": "Restrictions / Aftercare",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "key": "body-care.products",
+      "name": "Products",
+      "domain": "Body care",
+      "fields": [
+        {
+          "name": "Body Areas",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Frequency",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "How to Use",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Owned",
+          "type": "checkbox"
+        },
+        {
+          "name": "Photo",
+          "type": "files"
+        },
+        {
+          "name": "Product",
+          "type": "title"
+        },
+        {
+          "name": "Purpose",
+          "type": "text"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Use History",
+          "type": "relation",
+          "target": "body-care.log"
+        },
+        {
+          "name": "Use Time",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "body-care.log",
+      "name": "Log",
+      "domain": "Body care",
+      "fields": [
+        {
+          "name": "Body Areas",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Entry",
+          "type": "title"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Photo",
+          "type": "files"
+        },
+        {
+          "name": "Products",
+          "type": "relation",
+          "target": "body-care.products"
+        },
+        {
+          "name": "Skin Condition",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "nutrition.food-library",
+      "name": "Food Library",
+      "domain": "Nutrition",
+      "fields": [
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Calcium (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Calories",
+          "type": "number"
+        },
+        {
+          "name": "Carbs (g)",
+          "type": "number"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Cholesterol (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Created",
+          "type": "created time"
+        },
+        {
+          "name": "Fat (g)",
+          "type": "number"
+        },
+        {
+          "name": "Fiber (g)",
+          "type": "number"
+        },
+        {
+          "name": "Food Name",
+          "type": "title"
+        },
+        {
+          "name": "Iron (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Magnesium (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Nutrition Source",
+          "type": "text"
+        },
+        {
+          "name": "Potassium (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Protein (g)",
+          "type": "number"
+        },
+        {
+          "name": "Saturated Fat (g)",
+          "type": "number"
+        },
+        {
+          "name": "Serving Size",
+          "type": "number"
+        },
+        {
+          "name": "Serving Unit",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Sodium (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Sugar (g)",
+          "type": "number"
+        },
+        {
+          "name": "Verified",
+          "type": "checkbox"
+        },
+        {
+          "name": "Vitamin A (mcg)",
+          "type": "number"
+        },
+        {
+          "name": "Vitamin B12 (mcg)",
+          "type": "number"
+        },
+        {
+          "name": "Vitamin C (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Vitamin D (mcg)",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "key": "nutrition.food-log",
+      "name": "Food Log",
+      "domain": "Nutrition",
+      "fields": [
+        {
+          "name": "Base Calcium (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Calories",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Carbs (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Cholesterol (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Fat (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Fiber (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Iron (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Magnesium (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Potassium (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Protein (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Saturated Fat (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Sodium (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Sugar (g)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Vitamin A (mcg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Vitamin B12 (mcg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Vitamin C (mg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Base Vitamin D (mcg)",
+          "type": "rollup",
+          "relation": "Food",
+          "target": "nutrition.food-library",
+          "target_property": "UNKNOWN",
+          "aggregation": "sum"
+        },
+        {
+          "name": "Calcium Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Calories Consumed",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Carbs Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Cholesterol Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Entry",
+          "type": "title"
+        },
+        {
+          "name": "Fat Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Fiber Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Food",
+          "type": "relation",
+          "target": "nutrition.food-library"
+        },
+        {
+          "name": "Iron Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Magnesium Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Meal",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Potassium Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Protein Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Quantity",
+          "type": "number"
+        },
+        {
+          "name": "Saturated Fat Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Sodium Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Sugar Consumed (g)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Vitamin A Consumed (mcg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Vitamin B12 Consumed (mcg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Vitamin C Consumed (mg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Vitamin D Consumed (mcg)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "key": "nutrition.daily-macro-chart-data",
+      "name": "Daily Macro Chart Data",
+      "domain": "Nutrition",
+      "fields": [
+        {
+          "name": "Chart Calories",
+          "type": "number"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Grams",
+          "type": "number"
+        },
+        {
+          "name": "Macro",
+          "type": "title"
+        },
+        {
+          "name": "Period",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "nutrition.supplement-library",
+      "name": "Supplement Library",
+      "domain": "Nutrition",
+      "fields": [
+        {
+          "name": "Brand",
+          "type": "text"
+        },
+        {
+          "name": "Caffeine (mg)",
+          "type": "number"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Form",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Frequency",
+          "type": "text"
+        },
+        {
+          "name": "Key Ingredients",
+          "type": "text"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Planned Dose",
+          "type": "text"
+        },
+        {
+          "name": "Price ($)",
+          "type": "number"
+        },
+        {
+          "name": "Priority",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Protein (g)",
+          "type": "number"
+        },
+        {
+          "name": "Serving Size",
+          "type": "text"
+        },
+        {
+          "name": "Servings per Container",
+          "type": "number"
+        },
+        {
+          "name": "Source",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Store / Seller",
+          "type": "text"
+        },
+        {
+          "name": "Supplement Name",
+          "type": "title"
+        },
+        {
+          "name": "Timing",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Verified Label",
+          "type": "checkbox"
+        }
+      ]
+    },
+    {
+      "key": "nutrition.supplement-log",
+      "name": "Supplement Log",
+      "domain": "Nutrition",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Entry",
+          "type": "title"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Servings",
+          "type": "number"
+        },
+        {
+          "name": "Supplement",
+          "type": "relation",
+          "target": "nutrition.supplement-library"
+        },
+        {
+          "name": "Taken",
+          "type": "checkbox"
+        },
+        {
+          "name": "Time",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "workspace.workspace-tasks",
+      "name": "Workspace Tasks",
+      "domain": "Workspace",
+      "fields": [
+        {
+          "name": "Area",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Database / Page",
+          "type": "text"
+        },
+        {
+          "name": "Done",
+          "type": "checkbox"
+        },
+        {
+          "name": "Say to AI",
+          "type": "text"
+        },
+        {
+          "name": "Task",
+          "type": "title"
+        }
+      ]
+    },
+    {
+      "key": "business.clients",
+      "name": "Clients",
+      "domain": "Business",
+      "fields": [
+        {
+          "name": "Address",
+          "type": "text"
+        },
+        {
+          "name": "Avg Time To Clean",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Calendar Date",
+          "type": "date"
+        },
+        {
+          "name": "Charged",
+          "type": "number"
+        },
+        {
+          "name": "Client Name",
+          "type": "title"
+        },
+        {
+          "name": "Frequency",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Helper A Amount",
+          "type": "number"
+        },
+        {
+          "name": "Job Type",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Jobs",
+          "type": "relation",
+          "target": "business.jobs-log"
+        },
+        {
+          "name": "Helper B Amount",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Phone",
+          "type": "phone"
+        },
+        {
+          "name": "Status",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "business.jobs-log",
+      "name": "Jobs Log",
+      "domain": "Business",
+      "fields": [
+        {
+          "name": "Amount Charged",
+          "type": "number"
+        },
+        {
+          "name": "Client",
+          "type": "relation",
+          "target": "business.clients"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Helper A Amount",
+          "type": "number"
+        },
+        {
+          "name": "Job",
+          "type": "title"
+        },
+        {
+          "name": "Helper B Amount",
+          "type": "number"
+        },
+        {
+          "name": "Net Profit",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Number of Workers (calc)",
+          "type": "formula",
+          "expression": "UNKNOWN"
+        },
+        {
+          "name": "Total Worker Pay",
+          "type": "number"
+        },
+        {
+          "name": "Worker Names",
+          "type": "multi-select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "business.workers",
+      "name": "Workers",
+      "domain": "Business",
+      "fields": [
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Helper A Earned",
+          "type": "number"
+        },
+        {
+          "name": "Houses Done",
+          "type": "relation",
+          "target": "business.clients"
+        },
+        {
+          "name": "ID #",
+          "type": "title"
+        },
+        {
+          "name": "Helper B Earned",
+          "type": "number"
+        },
+        {
+          "name": "Notes",
+          "type": "text"
+        },
+        {
+          "name": "Worker",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    },
+    {
+      "key": "business.expenses",
+      "name": "Expenses",
+      "domain": "Business",
+      "fields": [
+        {
+          "name": "Amount",
+          "type": "number"
+        },
+        {
+          "name": "Category",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Date",
+          "type": "date"
+        },
+        {
+          "name": "Description",
+          "type": "title"
+        },
+        {
+          "name": "Payment Method",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        },
+        {
+          "name": "Receipt?",
+          "type": "select",
+          "options": "CONFIGURE_FOR_NEW_OWNER"
+        }
+      ]
+    }
+  ]
+}

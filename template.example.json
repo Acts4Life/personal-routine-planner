@@ -1,0 +1,11 @@
+{
+  "company_name": "Example Routine Studio",
+  "brand": {"name": "Routine Cards", "colors": {"primary": "#226466", "accent": "#F2B84B"}},
+  "services": ["Personal planning", "Reference libraries", "Calendar checklists"],
+  "schedules": {"timezone": "UTC", "calendar_review": "Operator selected", "monthly_build": "Operator selected", "backup": "Operator selected"},
+  "ai_provider": "choose-your-provider",
+  "ai_model": "choose-your-model",
+  "logical_calendars": {"practice": "practice-calendar", "routines": "main-calendar", "workspace": "main-calendar"},
+  "integration_bindings": "UNKNOWN: configure privately; no connector is included",
+  "usage": "Documentation inputs for a rebuild. The offline demo reads sample-data/scenario.json only."
+}
